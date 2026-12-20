@@ -4,7 +4,7 @@
 
 Sources du site https://www.liturgicalmusicplanner.org, qui présente LMP (*Liturgical Music Planner*), application web libre pour organiser la musique liturgique.
 
-Le code de l'application est dans le dépôt [lmp](https://github.com/liturgical-music-planner/lmp), la documentation dans [doc](https://github.com/liturgical-music-planner/doc).
+Le code de l'application est dans le dépôt [lmp](https://github.com/liturgical-music-planner/lmp), la documentation dans [docs](https://github.com/liturgical-music-planner/docs).
 
 ## Consulter en local
 
