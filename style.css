@@ -30,7 +30,13 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.1; marg
 
 .barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: 1rem; }
 .barre a { text-decoration: none; display: inline-block; padding-block: .5rem; }
-.barre nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.menu { display: none; background: none; border: 1px solid var(--trait); border-radius: 6px; padding: .5rem; color: var(--encre); cursor: pointer; }
+.barre nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; position: static; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+@media (max-width: 40rem) {
+  .menu { display: inline-flex; }
+  .barre nav:not(:popover-open) { display: none; }
+  .barre nav:popover-open { flex-direction: column; align-items: flex-start; position: fixed; inset: 4.5rem 1.5rem auto auto; min-width: 12rem; padding: .5rem 1.25rem .75rem; border: 1px solid var(--trait); border-radius: 6px; background: var(--surface); box-shadow: 0 8px 24px rgba(27, 38, 59, .15); }
+}
 .nom svg { display: block; height: 3.5rem; width: auto; max-width: 100%; }
 
 .tete { padding-block: clamp(3rem, 8vw, 5rem) 2.5rem; text-align: center; }
@@ -39,6 +45,8 @@ h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--marque); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
 .bouton { background: var(--marque); color: var(--sur-marque); border: 1px solid var(--marque); border-radius: 6px; padding: .6rem 1.3rem; font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
 .clair { background: none; color: var(--marque); }
+.barre .pastille { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .7rem; border: 1px solid var(--trait); border-radius: 6px; background: var(--surface); color: var(--encre); font-size: .875rem; font-weight: 600; text-decoration: none; align-self: center; }
+.tete .note { font-size: 1rem; color: var(--doux); }
 
 img { display: block; max-width: 100%; height: auto; border: 1px solid var(--trait); border-radius: 6px; box-shadow: 0 8px 24px rgba(27, 38, 59, .12); }
 .vitrine { width: 100%; margin-bottom: 4rem; }
