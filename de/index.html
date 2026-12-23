@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liturgical Music Planner: die Kirchenmusik organisieren</title>
+<meta name="description" content="Der Dienstplan für die Gottesdienste, die Lieder, die Noten und die Orgeln Ihrer Pfarrei an einem Ort.">
+<!-- LMP — Liturgical Music Planner | Favicon & OpenGraph Meta Tags -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1B263B">
+
+<!-- OpenGraph / Social Preview -->
+<meta property="og:title" content="LMP — Liturgical Music Planner">
+<meta property="og:description" content="Die Kirchenmusik einfach organisiert: Dienstplan, Lieder, Noten und Orgeln.">
+<meta property="og:image" content="https://liturgicalmusicplanner.org/social-preview-og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.liturgicalmusicplanner.org/de/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://liturgicalmusicplanner.org/social-preview-og.png">
+<link rel="canonical" href="https://www.liturgicalmusicplanner.org/de/">
+<link rel="alternate" hreflang="fr" href="https://www.liturgicalmusicplanner.org/">
+<link rel="alternate" hreflang="it" href="https://www.liturgicalmusicplanner.org/it/">
+<link rel="alternate" hreflang="es" href="https://www.liturgicalmusicplanner.org/es/">
+<link rel="alternate" hreflang="en" href="https://www.liturgicalmusicplanner.org/en/">
+<link rel="alternate" hreflang="de" href="https://www.liturgicalmusicplanner.org/de/">
+<link rel="alternate" hreflang="nl" href="https://www.liturgicalmusicplanner.org/nl/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="nom" href="./">
+<svg viewBox="-6.375 -0.375 272 64" role="img" aria-label="LMP — Liturgical Music Planner">
+  <g transform="translate(0, 0)">
+    <path d="M8 46 Q20 42 32 48 Q44 42 56 46 L56 18 Q44 14 32 20 Q20 14 8 18 Z"
+          style="fill: light-dark(#FFFFFF, transparent)" stroke="var(--encre)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M32 20 L32 48" stroke="var(--encre)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6 48 Q20 44 32 51 Q44 44 58 48"
+          fill="none" stroke="var(--logo-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 41 L18 22 L24 22 L24 41 L21 44 Z"
+          fill="#C5A059" stroke="#1B263B" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="18" y1="35" x2="24" y2="35" style="stroke: light-dark(#1B263B, transparent)" stroke-width="1.5"/>
+    <path d="M29 44 L29 12 L35 12 L35 44 L32 47 Z"
+          fill="#C5A059" stroke="#1B263B" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="29" y1="37" x2="35" y2="37" style="stroke: light-dark(#1B263B, transparent)" stroke-width="1.5"/>
+    <path d="M40 41 L40 22 L46 22 L46 41 L43 44 Z"
+          fill="#C5A059" stroke="#1B263B" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="40" y1="35" x2="46" y2="35" style="stroke: light-dark(#1B263B, transparent)" stroke-width="1.5"/>
+  </g>
+  <line x1="72" y1="14" x2="72" y2="50" stroke="var(--trait)" stroke-width="1.5"/>
+  <text x="86" y="37" font-family="'EB Garamond', Georgia, serif" font-size="30" font-weight="600" letter-spacing="0.06em" fill="var(--encre)">LMP</text>
+  <text x="87" y="51" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.14em" fill="var(--logo-accent)">LITURGICAL MUSIC PLANNER</text>
+</svg>
+</a>
+  <button type="button" class="menu" popovertarget="menu" aria-label="Menü"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="menu" popover aria-label="Hauptnavigation" onclick="if (event.target.closest('a')) this.hidePopover()">
+    <a href="#fonctions">Funktionen</a>
+    <a href="#installer">Installation</a>
+    <a href="https://demo.liturgicalmusicplanner.org/" target="_blank" rel="noopener">Demo</a>
+    <a href="https://docs.liturgicalmusicplanner.org/0.1/" target="_blank" rel="noopener">Dokumentation</a>
+    <a class="pastille" href="https://github.com/liturgical-music-planner/lmp" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <details class="langues">
+      <summary><span class="cache">Sprache: </span>Deutsch</summary>
+      <ul>
+        <li><a href="../" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../it/" lang="it" hreflang="it">Italiano</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../en/" lang="en" hreflang="en">English</a></li>
+        <li><a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a></li>
+        <li><a href="../nl/" lang="nl" hreflang="nl">Nederlands</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main>
+<section class="tete">
+  <h1>Alles ist bereit für Sonntag</h1>
+  <p>Wer spielt, wer singt, welche Lieder: die gesamte Musik Ihrer Gottesdienste an einem Ort, am Computer und auf dem Telefon.</p>
+  <p class="actions">
+    <a class="bouton" href="#installer">LMP installieren</a>
+    <a class="bouton clair" href="https://demo.liturgicalmusicplanner.org/" target="_blank" rel="noopener">Demo ausprobieren <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h8v8M13 3 3 13"/></svg></a>
+    <a class="bouton clair" href="https://docs.liturgicalmusicplanner.org/0.1/" target="_blank" rel="noopener">Dokumentation lesen</a>
+  </p>
+  <p class="note">Ohne Registrierung: Die Testkonten stehen auf der Anmeldeseite.</p>
+</section>
+
+<img src="../img/planning.png" width="2560" height="1600" alt="Der Monatsplan in LMP mit den Gottesdiensten und den eingeteilten Personen" class="vitrine" fetchpriority="high">
+
+<div id="fonctions">
+<section class="argument">
+  <div>
+    <h2>Alle wissen, wann sie Dienst haben</h2>
+    <p>Organisten und Kantoren sehen ihre Termine auf dem Telefon. Die verantwortliche Person sieht auf einen Blick, wer verfügbar ist.</p>
+    <ul>
+      <li>Eine Abwesenheit in wenigen Sekunden melden</li>
+      <li>Die eigene Teilnahme bestätigen</li>
+      <li>Die eigenen Termine im Kalender des Telefons wiederfinden</li>
+    </ul>
+  </div>
+  <img src="../img/planning-mobile.png" width="780" height="1688" alt="Die Startseite von LMP auf einem Telefon mit den nächsten Terminen der Person" class="telephone" loading="lazy">
+</section>
+<section class="argument inverse">
+  <div>
+    <h2>Das Repertoire griffbereit</h2>
+    <p>Sammeln Sie die Lieder, ihre Noten und Ihre Liederbücher. Stellen Sie dann das Programm jedes Gottesdienstes zusammen.</p>
+    <ul>
+      <li>Die Noten öffnen sich direkt, auf allen Bildschirmen</li>
+      <li>Ihre vollständigen Liederbücher, Lied für Lied</li>
+      <li>Liedblätter und Hefte fertig zum Drucken</li>
+    </ul>
+  </div>
+  <img src="../img/repertoire.png" width="2560" height="1600" alt="Das Repertoire in LMP mit den Liedern und ihren Noten" loading="lazy">
+</section>
+<section class="argument">
+  <div>
+    <h2>Kümmern Sie sich um Ihre Orgeln</h2>
+    <p>Jedes Instrument hat sein Datenblatt. Störungen und Anfragen zum Spielen gehen nicht mehr verloren.</p>
+    <ul>
+      <li>Das Datenblatt Ihrer Orgel mit wenigen Klicks ausgefüllt</li>
+      <li>Eine Störung? Aushang scannen und melden</li>
+      <li>Ein Kalender, um das Instrument zu reservieren</li>
+    </ul>
+  </div>
+  <img src="../img/orgues.png" width="2560" height="1600" alt="Das Datenblatt einer Orgel in LMP" loading="lazy">
+</section>
+</div>
+
+<section class="chapitre">
+  <h2>Außerdem</h2>
+  <ul class="grille">
+    <li><h3>Liturgischer Kalender</h3><p>Die Feste und Zeiten des Jahres sind schon eingetragen.</p></li>
+    <li><h3>Erinnerungen per E-Mail</h3><p>Alle werden benachrichtigt, wenn der Dienstplan sie betrifft.</p></li>
+    <li><h3>Eigener Zugang</h3><p>Sie legen fest, was jede Person sehen und ändern darf.</p></li>
+    <li><h3>Ausgewogene Wochen</h3><p>LMP warnt Sie, wenn jemand zu oft eingeteilt ist.</p></li>
+    <li><h3>Datensicherung</h3><p>Ihre Arbeit wird gesichert und kann wiederhergestellt werden.</p></li>
+    <li><h3>Ihr Erscheinungsbild</h3><p>Name, Farben und Logo Ihrer Pfarrei.</p></li>
+  </ul>
+<figure class="annee">
+  <ol aria-label="Die Zeiten des Kirchenjahres">
+    <li class="violet" style="--s:4">Advent</li>
+    <li class="or" style="--s:3">Weihnachten</li>
+    <li class="vert" style="--s:6">Jahreskreis</li>
+    <li class="violet" style="--s:6.5">Fastenzeit</li>
+    <li class="or" style="--s:7">Osterzeit</li>
+    <li class="rouge" style="--s:.6" title="Pfingsten"><span class="cache">Pfingsten</span></li>
+    <li class="vert" style="--s:25">Zeit im Jahreskreis</li>
+  </ol>
+</figure>
+</section>
+
+<section class="installer" id="installer">
+  <h2>Installation</h2>
+  <p>LMP wird auf einem Server installiert. Überlassen Sie diesen Schritt der Person in Ihrer Pfarrei, die sich um die IT kümmert: Alles ist Schritt für Schritt erklärt.</p>
+  <p class="actions">
+    <a class="bouton" href="https://docs.liturgicalmusicplanner.org/0.1/installation/index.html" target="_blank" rel="noopener">Zur Installationsanleitung</a>
+  </p>
+</section>
+</main>
+
+<footer>
+  <div>
+    <h2>Dokumentation</h2>
+    <a href="https://docs.liturgicalmusicplanner.org/0.1/" target="_blank" rel="noopener">Dokumentation lesen</a>
+    <a href="https://docs.liturgicalmusicplanner.org/0.1/installation/index.html" target="_blank" rel="noopener">Installationsanleitung</a>
+  </div>
+  <div>
+    <h2>Installation</h2>
+    <a href="https://setup.liturgicalmusicplanner.org" target="_blank" rel="noopener">Installationsgenerator</a>
+  </div>
+  <div>
+    <h2>Freie Software</h2>
+    <a href="https://github.com/liturgical-music-planner/lmp" target="_blank" rel="noopener">Quellcode</a>
+    <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">Lizenz AGPL-3.0</a>
+  </div>
+  <div>
+    <h2>Kontakt</h2>
+    <a href="mailto:contact@liturgicalmusicplanner.org">contact@liturgicalmusicplanner.org</a>
+  </div>
+  <p class="traduction"><a href="https://github.com/liturgical-music-planner" target="_blank" rel="noopener">Maschinelle Übersetzung, Korrekturen willkommen</a></p>
+</footer>
+</body>
+</html>
